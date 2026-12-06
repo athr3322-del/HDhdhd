@@ -19,11 +19,13 @@ jobs:
         with:
           gradle-version: 8.7
 
+      - name: Extract project
+        run: unzip -q Alhashimi.zip -d source
+
       - name: Build APK
-        working-directory: ClicheKeyboard
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon -p source/ClicheKeyboard
 
       - uses: actions/upload-artifact@v4
         with:
           name: Alhashimi-APK
-          path: ClicheKeyboard/app/build/outputs/apk/debug/app-debug.apk
+          path: source/ClicheKeyboard/app/build/outputs/apk/debug/app-debug.apk
